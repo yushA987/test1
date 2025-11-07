@@ -1,0 +1,7 @@
+=== SchemaForge DBT Setup Log ===
+Started at: Wed, Sep 17, 2025 12:54:52 PM
+Dataset: EHR_Data
+===============================
+
+🔧 Setting up DBT local development environment...
+❌ Error: uv is not installed. Please install it first.

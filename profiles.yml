@@ -1,0 +1,7 @@
+EHR_Data_profile:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: EHR_Data.duckdb
+      threads: 1

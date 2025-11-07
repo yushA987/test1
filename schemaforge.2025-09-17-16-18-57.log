@@ -1,0 +1,604 @@
+=== SchemaForge DBT Setup Log ===
+Started at: Wed, Sep 17, 2025  4:18:57 PM
+Dataset: EHR_Data
+===============================
+
+🔧 Setting up DBT local development environment...
+🔄 Converting dataset to CSV format...
+Converting dataset-EHR Data to seeds/EHR_Data.csv...
+Traceback (most recent call last):
+  File "C:\Users\e430331\DAAIS_Projects\projects\straive\dbt_local_project_EHR_Data_2025-09-16\convert.py", line 11, in <module>
+    df = pd.read_csv(dataset_file) if dataset_file.lower().endswith('.csv') else pd.read_excel(dataset_file) if dataset_file.lower().endswith(('.xlsx', '.xls')) else (_ for _ in ()).throw(ValueError(f'Unsupported file format: {dataset_file}'))
+                                                                                                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\DAAIS_Projects\projects\straive\dbt_local_project_EHR_Data_2025-09-16\convert.py", line 11, in <genexpr>
+    df = pd.read_csv(dataset_file) if dataset_file.lower().endswith('.csv') else pd.read_excel(dataset_file) if dataset_file.lower().endswith(('.xlsx', '.xls')) else (_ for _ in ()).throw(ValueError(f'Unsupported file format: {dataset_file}'))
+ValueError: Unsupported file format: dataset-EHR Data
+🎯 Initializing DBT project...
+📦 Installing DBT dependencies...
+warning: An executable named `dbt` is not provided by package `dbt` but is available via the dependency `dbt-core`. Consider using `uvx --from dbt-core dbt` instead.
+[0m10:49:02  Running with dbt=1.10.11
+[0m10:49:10  Encountered an error:
+External connection exception occurred: HTTPSConnectionPool(host='hub.getdbt.com', port=443): Max retries exceeded with url: /api/v1/index.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1000)')))
+[0m10:49:10  Traceback (most recent call last):
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connectionpool.py", line 1093, in _validate_conn
+    conn.connect()
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connection.py", line 790, in connect
+    sock_and_verified = _ssl_wrap_socket_and_match_hostname(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connection.py", line 969, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\util\ssl_.py", line 480, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\util\ssl_.py", line 524, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 455, in wrap_socket
+    return self.sslsocket_class._create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 1041, in _create
+    self.do_handshake()
+  File "C:\Users\e430331\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 1319, in do_handshake
+    self._sslobj.do_handshake()
+ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1000)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connectionpool.py", line 488, in _make_request
+    raise new_e
+urllib3.exceptions.SSLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1000)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\requests\adapters.py", line 644, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\util\retry.py", line 519, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='hub.getdbt.com', port=443): Max retries exceeded with url: /api/v1/index.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1000)')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\dbt_common\utils\connection.py", line 22, in connection_exception_retry
+    return fn()
+           ^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\dbt\clients\registry.py", line 168, in _get_index
+    resp = requests.get(url, timeout=30)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\requests\api.py", line 73, in get
+    return request("get", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\requests\api.py", line 59, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\requests\sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\requests\sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\requests\adapters.py", line 675, in send
+    raise SSLError(e, request=request)
+requests.exceptions.SSLError: HTTPSConnectionPool(host='hub.getdbt.com', port=443): Max retries exceeded with url: /api/v1/index.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1000)')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connectionpool.py", line 1093, in _validate_conn
+    conn.connect()
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connection.py", line 790, in connect
+    sock_and_verified = _ssl_wrap_socket_and_match_hostname(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connection.py", line 969, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\util\ssl_.py", line 480, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\util\ssl_.py", line 524, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 455, in wrap_socket
+    return self.sslsocket_class._create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 1041, in _create
+    self.do_handshake()
+  File "C:\Users\e430331\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 1319, in do_handshake
+    self._sslobj.do_handshake()
+ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1000)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connectionpool.py", line 488, in _make_request
+    raise new_e
+urllib3.exceptions.SSLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1000)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\requests\adapters.py", line 644, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\util\retry.py", line 519, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='hub.getdbt.com', port=443): Max retries exceeded with url: /api/v1/index.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1000)')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\dbt_common\utils\connection.py", line 22, in connection_exception_retry
+    return fn()
+           ^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\dbt\clients\registry.py", line 168, in _get_index
+    resp = requests.get(url, timeout=30)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\requests\api.py", line 73, in get
+    return request("get", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\requests\api.py", line 59, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\requests\sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\requests\sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\requests\adapters.py", line 675, in send
+    raise SSLError(e, request=request)
+requests.exceptions.SSLError: HTTPSConnectionPool(host='hub.getdbt.com', port=443): Max retries exceeded with url: /api/v1/index.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1000)')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connectionpool.py", line 1093, in _validate_conn
+    conn.connect()
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connection.py", line 790, in connect
+    sock_and_verified = _ssl_wrap_socket_and_match_hostname(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connection.py", line 969, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\util\ssl_.py", line 480, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\util\ssl_.py", line 524, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 455, in wrap_socket
+    return self.sslsocket_class._create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 1041, in _create
+    self.do_handshake()
+  File "C:\Users\e430331\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 1319, in do_handshake
+    self._sslobj.do_handshake()
+ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1000)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connectionpool.py", line 488, in _make_request
+    raise new_e
+urllib3.exceptions.SSLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1000)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\requests\adapters.py", line 644, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\util\retry.py", line 519, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='hub.getdbt.com', port=443): Max retries exceeded with url: /api/v1/index.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1000)')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\dbt_common\utils\connection.py", line 22, in connection_exception_retry
+    return fn()
+           ^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\dbt\clients\registry.py", line 168, in _get_index
+    resp = requests.get(url, timeout=30)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\requests\api.py", line 73, in get
+    return request("get", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\requests\api.py", line 59, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\requests\sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\requests\sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\requests\adapters.py", line 675, in send
+    raise SSLError(e, request=request)
+requests.exceptions.SSLError: HTTPSConnectionPool(host='hub.getdbt.com', port=443): Max retries exceeded with url: /api/v1/index.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1000)')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connectionpool.py", line 1093, in _validate_conn
+    conn.connect()
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connection.py", line 790, in connect
+    sock_and_verified = _ssl_wrap_socket_and_match_hostname(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connection.py", line 969, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\util\ssl_.py", line 480, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\util\ssl_.py", line 524, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 455, in wrap_socket
+    return self.sslsocket_class._create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 1041, in _create
+    self.do_handshake()
+  File "C:\Users\e430331\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 1319, in do_handshake
+    self._sslobj.do_handshake()
+ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1000)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connectionpool.py", line 488, in _make_request
+    raise new_e
+urllib3.exceptions.SSLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1000)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\requests\adapters.py", line 644, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\util\retry.py", line 519, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='hub.getdbt.com', port=443): Max retries exceeded with url: /api/v1/index.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1000)')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\dbt_common\utils\connection.py", line 22, in connection_exception_retry
+    return fn()
+           ^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\dbt\clients\registry.py", line 168, in _get_index
+    resp = requests.get(url, timeout=30)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\requests\api.py", line 73, in get
+    return request("get", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\requests\api.py", line 59, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\requests\sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\requests\sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\requests\adapters.py", line 675, in send
+    raise SSLError(e, request=request)
+requests.exceptions.SSLError: HTTPSConnectionPool(host='hub.getdbt.com', port=443): Max retries exceeded with url: /api/v1/index.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1000)')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connectionpool.py", line 1093, in _validate_conn
+    conn.connect()
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connection.py", line 790, in connect
+    sock_and_verified = _ssl_wrap_socket_and_match_hostname(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connection.py", line 969, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\util\ssl_.py", line 480, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\util\ssl_.py", line 524, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 455, in wrap_socket
+    return self.sslsocket_class._create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 1041, in _create
+    self.do_handshake()
+  File "C:\Users\e430331\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 1319, in do_handshake
+    self._sslobj.do_handshake()
+ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1000)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connectionpool.py", line 488, in _make_request
+    raise new_e
+urllib3.exceptions.SSLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1000)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\requests\adapters.py", line 644, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\util\retry.py", line 519, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='hub.getdbt.com', port=443): Max retries exceeded with url: /api/v1/index.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1000)')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\dbt_common\utils\connection.py", line 22, in connection_exception_retry
+    return fn()
+           ^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\dbt\clients\registry.py", line 168, in _get_index
+    resp = requests.get(url, timeout=30)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\requests\api.py", line 73, in get
+    return request("get", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\requests\api.py", line 59, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\requests\sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\requests\sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\requests\adapters.py", line 675, in send
+    raise SSLError(e, request=request)
+requests.exceptions.SSLError: HTTPSConnectionPool(host='hub.getdbt.com', port=443): Max retries exceeded with url: /api/v1/index.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1000)')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connectionpool.py", line 1093, in _validate_conn
+    conn.connect()
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connection.py", line 790, in connect
+    sock_and_verified = _ssl_wrap_socket_and_match_hostname(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connection.py", line 969, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\util\ssl_.py", line 480, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\util\ssl_.py", line 524, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 455, in wrap_socket
+    return self.sslsocket_class._create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 1041, in _create
+    self.do_handshake()
+  File "C:\Users\e430331\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 1319, in do_handshake
+    self._sslobj.do_handshake()
+ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1000)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connectionpool.py", line 488, in _make_request
+    raise new_e
+urllib3.exceptions.SSLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1000)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\requests\adapters.py", line 644, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\urllib3\util\retry.py", line 519, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='hub.getdbt.com', port=443): Max retries exceeded with url: /api/v1/index.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1000)')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\dbt_common\utils\connection.py", line 22, in connection_exception_retry
+    return fn()
+           ^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\dbt\clients\registry.py", line 168, in _get_index
+    resp = requests.get(url, timeout=30)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\requests\api.py", line 73, in get
+    return request("get", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\requests\api.py", line 59, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\requests\sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\requests\sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\requests\adapters.py", line 675, in send
+    raise SSLError(e, request=request)
+requests.exceptions.SSLError: HTTPSConnectionPool(host='hub.getdbt.com', port=443): Max retries exceeded with url: /api/v1/index.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1000)')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\dbt\cli\requires.py", line 178, in wrapper
+    result, success = func(*args, **kwargs)
+                      ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\dbt\cli\requires.py", line 128, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\dbt\cli\requires.py", line 254, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\dbt\cli\requires.py", line 303, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\dbt\cli\main.py", line 461, in deps
+    results = task.run()
+              ^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\dbt\task\deps.py", line 215, in run
+    self.lock()
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\dbt\task\deps.py", line 187, in lock
+    resolved_deps = resolve_packages(packages, self.project, self.cli_vars)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\dbt\deps\resolver.py", line 131, in resolve_packages
+    target = final[package].resolved().fetch_metadata(project, renderer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\dbt\deps\registry.py", line 98, in resolved
+    self._check_in_index()
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\dbt\deps\registry.py", line 75, in _check_in_index
+    index = registry.index_cached()
+            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\dbt\utils\utils.py", line 127, in __call__
+    value = self.func(*args)
+            ^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\dbt\clients\registry.py", line 189, in index
+    return connection_exception_retry(get_index_fn, 5)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\dbt_common\utils\connection.py", line 36, in connection_exception_retry
+    return connection_exception_retry(fn, max_attempts, attempt + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\dbt_common\utils\connection.py", line 36, in connection_exception_retry
+    return connection_exception_retry(fn, max_attempts, attempt + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\dbt_common\utils\connection.py", line 36, in connection_exception_retry
+    return connection_exception_retry(fn, max_attempts, attempt + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  [Previous line repeated 2 more times]
+  File "C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Lib\site-packages\dbt_common\utils\connection.py", line 38, in connection_exception_retry
+    raise ConnectionError("External connection exception occurred: " + str(exc))
+dbt_common.exceptions.connection.ConnectionError: External connection exception occurred: HTTPSConnectionPool(host='hub.getdbt.com', port=443): Max retries exceeded with url: /api/v1/index.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1000)')))
+
+🔗 Testing DBT connection...
+warning: An executable named `dbt` is not provided by package `dbt` but is available via the dependency `dbt-core`. Consider using `uvx --from dbt-core dbt` instead.
+[0m10:49:14  Running with dbt=1.10.11
+[0m10:49:14  dbt version: 1.10.11
+[0m10:49:14  python version: 3.12.7
+[0m10:49:14  python path: C:\Users\e430331\AppData\Local\uv\cache\archive-v0\HyR2AlBLFsY0AQY5ZrmhS\Scripts\python.exe
+[0m10:49:14  os info: Windows-11-10.0.22631-SP0
+[0m10:49:14  Using profiles dir at C:/Users/e430331/DAAIS_Projects/projects/straive/dbt_local_project_EHR_Data_2025-09-16
+[0m10:49:14  Using profiles.yml file at C:/Users/e430331/DAAIS_Projects/projects/straive/dbt_local_project_EHR_Data_2025-09-16\profiles.yml
+[0m10:49:14  Using dbt_project.yml file at C:\Users\e430331\DAAIS_Projects\projects\straive\dbt_local_project_EHR_Data_2025-09-16\dbt_project.yml
+[0m10:49:14  adapter type: duckdb
+[0m10:49:14  adapter version: 1.9.6
+[0m10:49:15  Configuration:
+[0m10:49:15    profiles.yml file [[32mOK found and valid[0m]
+[0m10:49:15    dbt_project.yml file [[32mOK found and valid[0m]
+[0m10:49:15  Required dependencies:
+[0m10:49:15   - git [[32mOK found[0m]
+
+[0m10:49:15  Connection:
+[0m10:49:15    database: EHR_Data
+[0m10:49:15    schema: main
+[0m10:49:15    path: EHR_Data.duckdb
+[0m10:49:15    config_options: None
+[0m10:49:15    extensions: None
+[0m10:49:15    settings: {}
+[0m10:49:15    external_root: .
+[0m10:49:15    use_credential_provider: None
+[0m10:49:15    attach: None
+[0m10:49:15    filesystems: None
+[0m10:49:15    remote: None
+[0m10:49:15    plugins: None
+[0m10:49:15    disable_transactions: False
+[0m10:49:15  Registered adapter: duckdb=1.9.6
+[0m10:49:15    Connection test: [[32mOK connection ok[0m]
+
+[0m10:49:15  [32mAll checks passed![0m
+🌱 Loading seeds into database...
+warning: An executable named `dbt` is not provided by package `dbt` but is available via the dependency `dbt-core`. Consider using `uvx --from dbt-core dbt` instead.
+[0m10:49:19  Running with dbt=1.10.11
+[0m10:49:20  Registered adapter: duckdb=1.9.6
+[0m10:49:20  Encountered an error:
+Compilation Error
+  dbt found 1 package(s) specified in packages.yml, but only 0 package(s) installed in dbt_packages. Run "dbt deps" to install package dependencies.
+🏗️ Running DBT models...
+warning: An executable named `dbt` is not provided by package `dbt` but is available via the dependency `dbt-core`. Consider using `uvx --from dbt-core dbt` instead.
+[0m10:49:26  Running with dbt=1.10.11
+[0m10:49:26  Registered adapter: duckdb=1.9.6
+[0m10:49:27  Encountered an error:
+Compilation Error
+  dbt found 1 package(s) specified in packages.yml, but only 0 package(s) installed in dbt_packages. Run "dbt deps" to install package dependencies.
+🧪 Running DBT tests...
+warning: An executable named `dbt` is not provided by package `dbt` but is available via the dependency `dbt-core`. Consider using `uvx --from dbt-core dbt` instead.
+[0m10:49:30  Running with dbt=1.10.11
+[0m10:49:31  Registered adapter: duckdb=1.9.6
+[0m10:49:31  Encountered an error:
+Compilation Error
+  dbt found 1 package(s) specified in packages.yml, but only 0 package(s) installed in dbt_packages. Run "dbt deps" to install package dependencies.
+📖 Generating DBT documentation...
+warning: An executable named `dbt` is not provided by package `dbt` but is available via the dependency `dbt-core`. Consider using `uvx --from dbt-core dbt` instead.
+[0m10:49:34  Running with dbt=1.10.11
+[0m10:49:35  Registered adapter: duckdb=1.9.6
+[0m10:49:35  Encountered an error:
+Compilation Error
+  dbt found 1 package(s) specified in packages.yml, but only 0 package(s) installed in dbt_packages. Run "dbt deps" to install package dependencies.
+
+===============================
+Completed at: Wed, Sep 17, 2025  4:19:36 PM
+===============================
+🎉 DBT local development setup complete!
+📁 Project structure created with EHR_Data.duckdb database
+🚀 Run 'dbt docs serve' to view documentation
+📝 Full log saved to: schemaforge.2025-09-17-16-18-57.log
